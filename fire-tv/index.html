@@ -45,7 +45,7 @@
   <h1>KinoZen Privacy Policy</h1>
   <div class="meta">
     <strong>Platform:</strong> Amazon Fire TV (Amazon Appstore)<br>
-    <strong>Last Updated:</strong> December 29, 2026<br>
+    <strong>Last Updated:</strong> December 30, 2026<br>
     <strong>Contact:</strong> <a href="mailto:adamaims91@gmail.com">adamaims91@gmail.com</a>
   </div>
 
@@ -59,7 +59,7 @@
 
   <h2>2. On-Device Storage &amp; Encryption</h2>
   <ul>
-    <li>Playlists (M3U URLs, Xtream Codes credentials), imported WireGuard VPN configurations, proxy credentials, optional user API keys, parental control PINs, favourites, reminders, and playback positions are stored <strong>exclusively on your device</strong> using Android Keystore AES-GCM encryption.</li>
+    <li>Playlists (M3U URLs, Xtream Codes credentials), proxy credentials, optional user API keys, parental control PINs, favourites, reminders, and playback positions are stored <strong>exclusively on your device</strong> using Android Keystore AES-GCM encryption.</li>
     <li>Temporary artwork and metadata caches (title descriptions, cast lists, and posters) are stored in app-private cache storage on your device and can be deleted anytime from <strong>Settings &rsaquo; About &rsaquo; Delete saved copies</strong>.</li>
     <li>User-initiated Live TV recordings are saved locally to app-private <code>Movies/Recordings</code> storage on your device and never uploaded.</li>
     <li>Cloud backups and device-to-device data transfers are explicitly disabled (<code>allowBackup="false"</code>).</li>
@@ -72,19 +72,18 @@
   </ul>
 
   <h2>4. Third-Party Metadata Lookups</h2>
-  <p>By default (and configurable or disableable at any time in <strong>Settings &rsaquo; Look up missing details online</strong>), KinoZen sends only media title names, release years, cast/director names, and live event names &mdash; never your playlist URLs, credentials, or viewing history &mdash; to open-licensed services:</p>
+  <p>By default (and configurable or disableable at any time in <strong>Settings &rsaquo; Look up missing details online</strong>), KinoZen sends only media title names, release years, and cast/director names &mdash; never your playlist URLs, credentials, or viewing history &mdash; to open-licensed services:</p>
   <ul>
     <li><strong>TVmaze</strong> (CC BY-SA 4.0) &mdash; series descriptions, cast, and images</li>
     <li><strong>Wikipedia &amp; Wikimedia Commons</strong> (CC BY-SA 4.0) &mdash; movie plots, reception summaries, and freely licensed images</li>
     <li><strong>Wikidata</strong> (CC0) &mdash; structured cast, director, series, and content-rating metadata</li>
-    <li><strong>TMDB / TheSportsDB (Optional BYOK)</strong> &mdash; contacted only if you manually enter your own personal API key</li>
+    <li><strong>TMDB (Optional BYOK)</strong> &mdash; contacted only if you manually enter your own personal API key</li>
   </ul>
 
-  <h2>5. Network, Optional WireGuard VPN &amp; Speed Diagnostics</h2>
+  <h2>5. Network &amp; Speed Diagnostics</h2>
   <ul>
-    <li><strong>Encrypted DNS (DoH):</strong> On startup, KinoZen automatically checks encrypted DNS compatibility and, when compatible, resolves DNS queries over HTTPS using Cloudflare (<code>1.1.1.1</code>) or Quad9 (<code>9.9.9.9</code>) &mdash; or Google DNS (<code>8.8.8.8</code>) if you select it &mdash; with automatic fallback to system DNS. You can change the resolver or turn Encrypted DNS off at any time in <strong>Settings &rsaquo; Encrypted DNS &amp; VPN</strong>.</li>
+    <li><strong>Encrypted DNS (DoH):</strong> On startup, KinoZen automatically checks encrypted DNS compatibility and, when compatible, resolves DNS queries over HTTPS using Cloudflare (<code>1.1.1.1</code>) or Quad9 (<code>9.9.9.9</code>) &mdash; or Google DNS (<code>8.8.8.8</code>) if you select it &mdash; with automatic fallback to system DNS. You can change the resolver or turn Encrypted DNS off at any time in <strong>Settings &rsaquo; Network</strong>.</li>
     <li><strong>HTTP/3 (QUIC):</strong> When enabled (Auto by default), KinoZen checks whether your added playlist host supports HTTP/3 over UDP 443 and falls back to TCP if unsupported.</li>
-    <li><strong>Optional WireGuard VPN:</strong> When you import your own WireGuard <code>.conf</code> file, the system <code>VpnService</code> encrypts only KinoZen's own traffic (<code>IncludedApplications</code>) directly to the endpoint in your config file. KinoZen never inspects, logs, or routes other apps' traffic.</li>
     <li><strong>Optimize for this TV:</strong> Only runs when you choose <strong>Start optimization</strong> during setup or select <strong>Optimize for this TV</strong> in Settings. It downloads temporary public CDN test files (<code>speed.cloudflare.com</code>, <code>proof.ovh.net</code>, <code>cachefly.cachefly.net</code>) to measure local throughput; no personal identifiers are sent.</li>
   </ul>
 
