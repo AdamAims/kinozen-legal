@@ -45,52 +45,57 @@
   <h1>KinoZen Privacy Policy</h1>
   <div class="meta">
     <strong>Platform:</strong> Google TV &amp; Android TV (Google Play)<br>
-    <strong>Last Updated:</strong> December 29, 2026<br>
-    <strong>Contact:</strong> <a href="mailto:adam.lance.work@gmail.com">adam.lance.work@gmail.com</a>
+    <strong>Last Updated:</strong> December 30, 2026<br>
+    <strong>Contact:</strong> <a href="mailto:adamaims91@gmail.com">adamaims91@gmail.com</a>
   </div>
 
-  <p>KinoZen is a media player application designed for Android TV and Google TV devices. We respect your privacy and built KinoZen to operate without tracking, user accounts, or analytics servers.</p>
+  <p>KinoZen is a media player application designed for Android TV and Google TV devices. It works without tracking, user accounts, or analytics servers.</p>
 
-  <h2>1. No Data Collection or Tracking</h2>
+  <h2>1. No Data Collection by the Developer</h2>
   <ul>
-    <li>KinoZen does <strong>not</strong> require account registration.</li>
-    <li>KinoZen does <strong>not</strong> collect, transmit, sell, or share personal information, viewing history, advertising IDs, analytics, or crash telemetry with the developer or third-party ad networks.</li>
+    <li>KinoZen has no accounts, no ads, no analytics and no crash reporting. Nothing you do in KinoZen is sent to the developer, and nothing is sold.</li>
+    <li>To work, KinoZen does contact other services: your own playlist provider, sources for film details, DNS resolvers and, if you start it, speed test servers. The sections below say what each one receives. Like any website you visit, each of them also sees your IP address and the app's name and version ("KinoZen/1.0").</li>
   </ul>
 
-  <h2>2. On-Device Storage &amp; Encryption</h2>
+  <h2>2. On-Device Storage</h2>
   <ul>
-    <li>Playlists (M3U URLs, Xtream Codes credentials), proxy credentials, optional user API keys, parental control PINs, favourites, reminders, and playback positions are stored <strong>exclusively on your device</strong> using Android Keystore AES-GCM encryption.</li>
-    <li>Temporary artwork and metadata caches (title descriptions, cast lists, and posters) are stored in app-private cache storage on your device and can be deleted anytime from <strong>Settings &rsaquo; About &rsaquo; Delete saved copies</strong>.</li>
-    <li>User-initiated Live TV recordings are saved locally to app-private <code>Movies/Recordings</code> storage on your device and never uploaded.</li>
-    <li>Cloud backups and device-to-device data transfers are explicitly disabled (<code>allowBackup="false"</code>).</li>
+    <li>Playlists and logins, proxy details, your own API keys, the parental PIN, favourites, reminders and playback positions are stored on your TV, encrypted with a key from the Android Keystore.</li>
+    <li>Posters, film details and parts of films you watch are kept in the app's private cache without encryption. <strong>Settings &rsaquo; About &rsaquo; Delete saved copies</strong> clears the saved details and pictures.</li>
+    <li>Live TV recordings, which only you can start or plan, are saved without encryption in the app's own folder on your TV and are never uploaded.</li>
+    <li><strong>Settings &rsaquo; About &rsaquo; Delete all data</strong> removes everything KinoZen has stored, including playlists, logins and recordings. Uninstalling the app does the same. Cloud backup and device-to-device transfer are turned off.</li>
   </ul>
 
-  <h2>3. User-Supplied Media Sources</h2>
+  <h2>3. Your Own Media Sources</h2>
   <ul>
-    <li>KinoZen comes with <strong>no channels, playlists, or media content</strong>.</li>
-    <li>When you add a playlist or media source, KinoZen connects directly from your device to the server address you configure. You are responsible for ensuring you have the right to access any media sources you add.</li>
+    <li>KinoZen comes with <strong>no channels, playlists, or media content</strong>. Add only sources whose content you have the right to watch.</li>
+    <li>KinoZen sends your login and your requests to the provider you add, and loads the pictures its playlist links to. Many providers use plain http, which is not encrypted on the way; use an https address if your provider has one.</li>
+    <li>If you open a stream in another player app, that app receives the stream's address, which can contain your login.</li>
   </ul>
 
-  <h2>4. Third-Party Metadata Lookups</h2>
-  <p>By default (and configurable or disableable at any time in <strong>Settings &rsaquo; Look up missing details online</strong>), KinoZen sends only media title names, release years, cast/director names, and live event names &mdash; never your playlist URLs, credentials, or viewing history &mdash; to open-licensed services:</p>
+  <h2>4. Film and Series Details</h2>
+  <p>Unless you turn it off in <strong>Settings &rsaquo; Look up missing details online</strong>, KinoZen looks up details over https while you browse. It sends the title and year of films and series and the names of cast and crew, never your playlist address or login, to:</p>
   <ul>
-    <li><strong>TVmaze</strong> (CC BY-SA 4.0) &mdash; series descriptions, cast, and images</li>
-    <li><strong>Wikipedia &amp; Wikimedia Commons</strong> (CC BY-SA 4.0) &mdash; movie plots, reception summaries, and freely licensed images</li>
-    <li><strong>Wikidata</strong> (CC0) &mdash; structured cast, director, series, and content-rating metadata</li>
-    <li><strong>TMDB / TheSportsDB (Optional BYOK)</strong> &mdash; contacted only if you manually enter your own personal API key</li>
+    <li><strong>TVmaze</strong> (CC BY-SA 4.0): series descriptions, cast and images</li>
+    <li><strong>Wikipedia and Wikimedia Commons</strong> (CC BY-SA 4.0): film plots, reception summaries and freely licensed images</li>
+    <li><strong>Wikidata</strong> (CC0): cast, director, series and age rating</li>
+    <li><strong>TMDB</strong>: only if you enter your own TMDB key. Pictures your playlist links to at TMDB are loaded from there without a key.</li>
   </ul>
 
-  <h2>5. Network &amp; Diagnostic Features</h2>
+  <h2>5. Network Features</h2>
   <ul>
-    <li><strong>Encrypted DNS (DoH):</strong> On startup, KinoZen automatically checks encrypted DNS compatibility and, when compatible, resolves DNS queries over HTTPS using Cloudflare (<code>1.1.1.1</code>) or Quad9 (<code>9.9.9.9</code>) &mdash; or Google DNS (<code>8.8.8.8</code>) if you select it &mdash; with automatic fallback to system DNS. You can change the resolver or turn Encrypted DNS off at any time in <strong>Settings &rsaquo; Network, DNS &amp; Proxy</strong>.</li>
-    <li><strong>HTTP/3 (QUIC):</strong> When enabled (Auto by default), KinoZen checks whether your added playlist host supports HTTP/3 over UDP 443 and falls back to TCP if unsupported.</li>
-    <li><strong>Optimize for this TV:</strong> Only runs when you choose <strong>Start optimization</strong> during setup or select <strong>Optimize for this TV</strong> in Settings. It downloads temporary public CDN test files (<code>speed.cloudflare.com</code>, <code>proof.ovh.net</code>, <code>cachefly.cachefly.net</code>) to measure local throughput; no personal identifiers are sent.</li>
+    <li><strong>Encrypted DNS:</strong> on startup and when you add a playlist, KinoZen checks whether encrypted DNS works. If it does, the names of the servers KinoZen connects to are looked up over https at Cloudflare (1.1.1.1) or Quad9 (9.9.9.9), or at Google (8.8.8.8) if you choose it. You can turn this off in <strong>Settings &rsaquo; Network</strong>; your normal DNS is used then.</li>
+    <li><strong>HTTP/3:</strong> when you add a playlist, KinoZen checks whether its servers support HTTP/3, unless you turned HTTP/3 off.</li>
+    <li><strong>Proxy:</strong> off unless you enter one of your own. KinoZen then sends playlist and stream requests through it.</li>
+    <li><strong>Optimize for this TV:</strong> only when you start it, KinoZen downloads public test files from Cloudflare, OVH and CacheFly to measure your speed.</li>
+    <li><strong>Voice search:</strong> your TV's own speech service listens and gives KinoZen the text. KinoZen never receives the sound.</li>
   </ul>
 
   <h2>6. Children's Privacy</h2>
-  <p>KinoZen does not knowingly collect any data from anyone, including children under 13, and includes an optional on-device PIN parental lock.</p>
+  <ul>
+    <li>KinoZen is not directed at children. It has an optional parental PIN, which is stored only on your TV.</li>
+  </ul>
 
   <h2>7. Contact &amp; Changes to This Policy</h2>
-  <p>For privacy questions or requests, email <a href="mailto:adam.lance.work@gmail.com">adam.lance.work@gmail.com</a>. Updates to this Privacy Policy will be published on this page and inside <strong>Settings &rsaquo; About &rsaquo; Privacy policy</strong>.</p>
+  <p>For privacy questions or requests, email <a href="mailto:adamaims91@gmail.com">adamaims91@gmail.com</a>. Updates to this Privacy Policy will be published on this page and inside <strong>Settings &rsaquo; About &rsaquo; Privacy policy</strong>.</p>
 </body>
 </html>
