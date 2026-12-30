@@ -61,14 +61,17 @@
   <ul>
     <li>Playlists (M3U URLs, Xtream Codes credentials), proxy credentials, optional user API keys, parental control PINs, favourites, reminders, and playback positions are stored <strong>exclusively on your device</strong> using Android Keystore AES-GCM encryption.</li>
     <li>Temporary artwork and metadata caches (title descriptions, cast lists, and posters) are stored in app-private cache storage on your device and can be deleted anytime from <strong>Settings &rsaquo; About &rsaquo; Delete saved copies</strong>.</li>
-    <li>User-initiated Live TV recordings are saved locally to app-private <code>Movies/Recordings</code> storage on your device and never uploaded.</li>
+    <li><strong>Recordings:</strong> Live TV recordings that you start or schedule are saved on your device, in KinoZen's own folder on shared storage (<code>Android/data/app.kinozen.tv/files/Movies/Recordings</code>). They are never uploaded. The files are not encrypted, and on older Fire OS versions other apps that you have given storage access may be able to read them. You can delete them in KinoZen at any time, and they are removed when you uninstall the app.</li>
     <li>Cloud backups and device-to-device data transfers are explicitly disabled (<code>allowBackup="false"</code>).</li>
   </ul>
 
   <h2>3. User-Supplied Media Sources</h2>
   <ul>
     <li>KinoZen comes with <strong>no channels, playlists, or media content</strong>.</li>
-    <li>When you add a playlist or media source, KinoZen connects directly from your device to the server address you configure. You are responsible for ensuring you have the right to access any media sources you add.</li>
+    <li>When you add a playlist or media source, KinoZen connects from your device to the server address you configure: directly, or through your own proxy server if you turn one on (see section 5). You are responsible for ensuring you have the right to access any media sources you add.</li>
+    <li><strong>Pictures and links in your playlist:</strong> Your playlist decides where its channel logos, posters, programme guide, and streams come from. KinoZen loads them from the servers named in the playlist, which may belong to third parties. A common example is TMDB's image server (<code>image.tmdb.org</code>), which can be contacted for posters even if you have not entered a TMDB key and online lookups are turned off. As with any web request, these servers see your IP address (or your proxy's).</li>
+    <li><strong>Other video apps:</strong> If you choose <strong>Open in another app</strong> in the player, KinoZen passes the stream address, title, and position to the app you pick. For some providers the stream address contains your login. That app then connects to your provider itself, under its own privacy policy. This option is not available while a proxy is on.</li>
+    <li><strong>Voice and media controls:</strong> Voice search uses your TV's own speech service, which turns your words into text for KinoZen. The title of what is playing is shared with the TV's media controls so that voice commands such as pause work. Links and logins are not included.</li>
   </ul>
 
   <h2>4. Third-Party Metadata Lookups</h2>
@@ -77,14 +80,15 @@
     <li><strong>TVmaze</strong> (CC BY-SA 4.0) &mdash; series descriptions, cast, and images</li>
     <li><strong>Wikipedia &amp; Wikimedia Commons</strong> (CC BY-SA 4.0) &mdash; movie plots, reception summaries, and freely licensed images</li>
     <li><strong>Wikidata</strong> (CC0) &mdash; structured cast, director, series, and content-rating metadata</li>
-    <li><strong>TMDB (Optional BYOK)</strong> &mdash; contacted only if you manually enter your own personal API key</li>
+    <li><strong>TMDB (Optional BYOK)</strong> &mdash; title details are requested only if you manually enter your own personal API key. Posters named in your own playlist can still come from TMDB's image server, as described in section 3</li>
   </ul>
 
   <h2>5. Network &amp; Speed Diagnostics</h2>
   <ul>
-    <li><strong>Encrypted DNS (DoH):</strong> On startup, KinoZen automatically checks encrypted DNS compatibility and, when compatible, resolves DNS queries over HTTPS using Cloudflare (<code>1.1.1.1</code>) or Quad9 (<code>9.9.9.9</code>) &mdash; or Google DNS (<code>8.8.8.8</code>) if you select it &mdash; with automatic fallback to system DNS. You can change the resolver or turn Encrypted DNS off at any time in <strong>Settings &rsaquo; Network</strong>.</li>
+    <li><strong>Encrypted DNS (DoH):</strong> On startup, KinoZen automatically checks encrypted DNS compatibility and, when compatible, resolves DNS queries over HTTPS using Cloudflare (<code>1.1.1.1</code>) or Quad9 (<code>9.9.9.9</code>) &mdash; or Google DNS (<code>8.8.8.8</code>) if you select it &mdash; with automatic fallback to system DNS. Connections made over HTTP/3 use your TV's normal DNS instead. You can change the resolver or turn Encrypted DNS off at any time in <strong>Settings &rsaquo; Network</strong>.</li>
     <li><strong>HTTP/3 (QUIC):</strong> When enabled (Auto by default), KinoZen checks whether your added playlist host supports HTTP/3 over UDP 443 and falls back to TCP if unsupported.</li>
-    <li><strong>Optimize for this TV:</strong> Only runs when you choose <strong>Start optimization</strong> during setup or select <strong>Optimize for this TV</strong> in Settings. It downloads temporary public CDN test files (<code>speed.cloudflare.com</code>, <code>proof.ovh.net</code>, <code>cachefly.cachefly.net</code>) to measure local throughput; no personal identifiers are sent.</li>
+    <li><strong>Your own proxy server (optional, off unless you set one up):</strong> If you add an HTTPS, SOCKS5, or HTTP proxy, KinoZen sends its internet traffic through that server, including playlists, streams, pictures, and online lookups. Whoever runs the proxy can see which servers KinoZen connects to, and can read traffic that is not encrypted (plain <code>http://</code> links). KinoZen does not provide or recommend any proxy server. Some connections do not use the proxy: devices on your local network, playlists that turn out not to work through it, and the short HTTP/3 and encrypted DNS checks made when you add a playlist. If you have saved a proxy, adding a playlist that works through it turns the proxy on, even if you had turned it off. You can turn it off again or remove it in <strong>Settings &rsaquo; Network</strong>.</li>
+    <li><strong>Optimize for this TV:</strong> Only runs when you choose <strong>Start optimization</strong> during setup or select <strong>Optimize for this TV</strong> in Settings. It downloads temporary public CDN test files (<code>speed.cloudflare.com</code>, <code>proof.ovh.net</code>, <code>cachefly.cachefly.net</code>) to measure local throughput. KinoZen adds no personal details to these requests, but as with any web request, those servers see your IP address.</li>
   </ul>
 
   <h2>6. Children's Privacy</h2>
