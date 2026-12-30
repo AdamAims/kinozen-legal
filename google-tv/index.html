@@ -1,0 +1,96 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>KinoZen Privacy Policy — Google TV &amp; Android TV</title>
+  <style>
+    :root { color-scheme: light dark; }
+    body {
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+      max-width: 760px;
+      margin: 0 auto;
+      padding: 36px 20px 64px;
+      line-height: 1.65;
+      color: #1c1917;
+      background: #fafaf9;
+    }
+    @media (prefers-color-scheme: dark) {
+      body { color: #f1eee6; background: #121212; }
+      .meta { color: #a8a29e; border-color: #2c2c2e; }
+      code { background: #1f1f22; }
+      a { color: #e2b872; }
+    }
+    h1 { font-size: 1.9rem; margin-bottom: 0.4rem; }
+    h2 { font-size: 1.2rem; margin-top: 1.8rem; margin-bottom: 0.5rem; }
+    .meta {
+      color: #57534e;
+      font-size: 0.95rem;
+      padding-bottom: 1rem;
+      margin-bottom: 1.5rem;
+      border-bottom: 1px solid #e7e5e4;
+    }
+    ul { padding-left: 1.35rem; }
+    li { margin-bottom: 0.45rem; }
+    code {
+      font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+      font-size: 0.9em;
+      background: #f0eeeb;
+      padding: 0.1em 0.35em;
+      border-radius: 4px;
+    }
+  </style>
+</head>
+<body>
+  <h1>KinoZen Privacy Policy</h1>
+  <div class="meta">
+    <strong>Platform:</strong> Google TV &amp; Android TV (Google Play)<br>
+    <strong>Last Updated:</strong> December 29, 2026<br>
+    <strong>Contact:</strong> <a href="mailto:adam.lance.work@gmail.com">adam.lance.work@gmail.com</a>
+  </div>
+
+  <p>KinoZen is a media player application designed for Android TV and Google TV devices. We respect your privacy and built KinoZen to operate without tracking, user accounts, or analytics servers.</p>
+
+  <h2>1. No Data Collection or Tracking</h2>
+  <ul>
+    <li>KinoZen does <strong>not</strong> require account registration.</li>
+    <li>KinoZen does <strong>not</strong> collect, transmit, sell, or share personal information, viewing history, advertising IDs, analytics, or crash telemetry with the developer or third-party ad networks.</li>
+  </ul>
+
+  <h2>2. On-Device Storage &amp; Encryption</h2>
+  <ul>
+    <li>Playlists (M3U URLs, Xtream Codes credentials), proxy credentials, optional user API keys, parental control PINs, favourites, reminders, and playback positions are stored <strong>exclusively on your device</strong> using Android Keystore AES-GCM encryption.</li>
+    <li>Temporary artwork and metadata caches (title descriptions, cast lists, and posters) are stored in app-private cache storage on your device and can be deleted anytime from <strong>Settings &rsaquo; About &rsaquo; Delete saved copies</strong>.</li>
+    <li>User-initiated Live TV recordings are saved locally to app-private <code>Movies/Recordings</code> storage on your device and never uploaded.</li>
+    <li>Cloud backups and device-to-device data transfers are explicitly disabled (<code>allowBackup="false"</code>).</li>
+  </ul>
+
+  <h2>3. User-Supplied Media Sources</h2>
+  <ul>
+    <li>KinoZen comes with <strong>no channels, playlists, or media content</strong>.</li>
+    <li>When you add a playlist or media source, KinoZen connects directly from your device to the server address you configure. You are responsible for ensuring you have the right to access any media sources you add.</li>
+  </ul>
+
+  <h2>4. Third-Party Metadata Lookups</h2>
+  <p>By default (and configurable or disableable at any time in <strong>Settings &rsaquo; Look up missing details online</strong>), KinoZen sends only media title names, release years, cast/director names, and live event names &mdash; never your playlist URLs, credentials, or viewing history &mdash; to open-licensed services:</p>
+  <ul>
+    <li><strong>TVmaze</strong> (CC BY-SA 4.0) &mdash; series descriptions, cast, and images</li>
+    <li><strong>Wikipedia &amp; Wikimedia Commons</strong> (CC BY-SA 4.0) &mdash; movie plots, reception summaries, and freely licensed images</li>
+    <li><strong>Wikidata</strong> (CC0) &mdash; structured cast, director, series, and content-rating metadata</li>
+    <li><strong>TMDB / TheSportsDB (Optional BYOK)</strong> &mdash; contacted only if you manually enter your own personal API key</li>
+  </ul>
+
+  <h2>5. Network &amp; Diagnostic Features</h2>
+  <ul>
+    <li><strong>Encrypted DNS (DoH):</strong> On startup, KinoZen automatically checks encrypted DNS compatibility and, when compatible, resolves DNS queries over HTTPS using Cloudflare (<code>1.1.1.1</code>) or Quad9 (<code>9.9.9.9</code>) &mdash; or Google DNS (<code>8.8.8.8</code>) if you select it &mdash; with automatic fallback to system DNS. You can change the resolver or turn Encrypted DNS off at any time in <strong>Settings &rsaquo; Network, DNS &amp; Proxy</strong>.</li>
+    <li><strong>HTTP/3 (QUIC):</strong> When enabled (Auto by default), KinoZen checks whether your added playlist host supports HTTP/3 over UDP 443 and falls back to TCP if unsupported.</li>
+    <li><strong>Optimize for this TV:</strong> Only runs when you choose <strong>Start optimization</strong> during setup or select <strong>Optimize for this TV</strong> in Settings. It downloads temporary public CDN test files (<code>speed.cloudflare.com</code>, <code>proof.ovh.net</code>, <code>cachefly.cachefly.net</code>) to measure local throughput; no personal identifiers are sent.</li>
+  </ul>
+
+  <h2>6. Children's Privacy</h2>
+  <p>KinoZen does not knowingly collect any data from anyone, including children under 13, and includes an optional on-device PIN parental lock.</p>
+
+  <h2>7. Contact &amp; Changes to This Policy</h2>
+  <p>For privacy questions or requests, email <a href="mailto:adam.lance.work@gmail.com">adam.lance.work@gmail.com</a>. Updates to this Privacy Policy will be published on this page and inside <strong>Settings &rsaquo; About &rsaquo; Privacy policy</strong>.</p>
+</body>
+</html>
