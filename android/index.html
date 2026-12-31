@@ -1,0 +1,69 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>KinoZen Privacy Policy: Android phones and tablets</title>
+<style>
+:root{color-scheme:light dark}body{font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Helvetica,Arial,sans-serif;max-width:760px;margin:0 auto;padding:36px 20px 64px;line-height:1.65;color:#1c1917;background:#fafaf9}
+h1{font-size:1.9rem}h2{font-size:1.2rem;margin-top:1.8rem}ul{padding-left:1.35rem}li{margin-bottom:.45rem}
+@media (prefers-color-scheme:dark){body{color:#f1eee6;background:#121212}a{color:#e2b872}}
+</style>
+</head>
+<body>
+<h1>KinoZen Privacy Policy</h1>
+<p><strong>Last Updated:</strong> December 31, 2026</p>
+<p><strong>Contact:</strong> <a href="mailto:adamaims91@gmail.com">adamaims91@gmail.com</a></p>
+<p>KinoZen is a media player application for Android phones and tablets. It works without tracking, user accounts, or analytics servers.</p>
+<h2>1. No Data Collection by the Developer</h2>
+<ul>
+<li>KinoZen has no accounts, no ads, no analytics and no crash reporting. Nothing you do in KinoZen is sent to the developer, and nothing is sold.</li>
+<li>To work, KinoZen does contact other services: your own playlist provider, sources for film details, DNS resolvers and, if you start it, speed test servers. The sections below say what each one receives. Like any website you visit, each of them also sees your IP address and the app's name and version ("KinoZen/1.0").</li>
+</ul>
+<h2>2. On-Device Storage</h2>
+<ul>
+<li>Playlists and logins, proxy details, your own API keys, the parental PIN, favourites, reminders and playback positions are stored on your phone or tablet, encrypted with a key from the Android Keystore.</li>
+<li>Your channel list, guide and film list are kept on the device too, encrypted, so that KinoZen opens quickly. Posters are kept in the app's private cache without encryption, and so are parts of a film while you watch it; those are deleted when you close the film. <strong>Settings › About › Delete saved copies</strong> deletes the saved lists, details and pictures and loads your playlists again.</li>
+<li><strong>Settings › About › Delete all data</strong> removes everything KinoZen has stored, including playlists, logins and settings. Uninstalling the app does the same. Cloud backup and device-to-device transfer are turned off.</li>
+</ul>
+<h2>3. Your Own Media Sources</h2>
+<ul>
+<li>KinoZen comes with <strong>no channels, playlists, or media content</strong>. Add only sources whose content you have the right to watch.</li>
+<li>KinoZen sends your login and your requests to the provider you add, and loads the pictures its playlist links to. Many providers use plain http, which is not encrypted on the way; use an https address if your provider has one.</li>
+<li>If you open a stream in another player app, that app receives the stream's address, which can contain your login.</li>
+</ul>
+<h2>4. Film and Series Details</h2>
+<p>Unless you turn it off in <strong>Settings › Look up missing details online</strong>, KinoZen looks up details over https while you browse. It sends the title and year of films and series and the names of cast and crew, never your playlist address or login, to:</p>
+<ul>
+<li><strong>TVmaze</strong> (CC BY-SA 4.0): series descriptions, cast and images</li>
+<li><strong>Wikipedia and Wikimedia Commons</strong> (CC BY-SA 4.0): film plots, reception summaries and freely licensed images</li>
+<li><strong>Wikidata</strong> (CC0): cast, director, series and age rating</li>
+<li><strong>TMDB</strong>: only if you enter your own TMDB key. Pictures your playlist links to at TMDB are loaded from there without a key.</li>
+</ul>
+<h2>5. Network Features</h2>
+<ul>
+<li><strong>Encrypted DNS:</strong> on startup and when you add a playlist, KinoZen checks whether encrypted DNS works. If it does, the names of the servers KinoZen connects to are looked up over https at Cloudflare (1.1.1.1) or Quad9 (9.9.9.9), or at Google (8.8.8.8) if you choose it. You can turn this off in <strong>Settings › Network</strong>; your normal DNS is used then.</li>
+<li><strong>HTTP/3:</strong> when you add a playlist, KinoZen checks whether its servers support HTTP/3, unless you turned HTTP/3 off.</li>
+<li><strong>Proxy:</strong> off unless you enter one of your own. When you add a playlist, KinoZen checks whether the proxy reaches it and uses the proxy if it does. Playlist, stream and film detail requests then go through the proxy. If the proxy does not reach a playlist, that playlist is loaded directly, so its provider sees your own IP address.</li>
+<li><strong>Player setup:</strong> only when you start it, KinoZen downloads public test files from Cloudflare, OVH and CacheFly to measure your speed.</li>
+<li><strong>Voice search:</strong> your phone's own speech service listens and gives KinoZen the text. KinoZen never receives the sound.</li>
+</ul>
+<h2>6. Permissions</h2>
+<ul>
+<li><strong>Notifications:</strong> for the reminders you set, and for the play and pause controls while a film or channel plays in the background. KinoZen works without this permission.</li>
+<li><strong>Starting with the phone:</strong> only to set your reminders again. <strong>Running in the background:</strong> only to keep the sound on, if you turn that on in Settings.</li>
+<li>KinoZen does not ask for your location, contacts, camera, microphone, photos or files.</li>
+</ul>
+<h2>7. Children's Privacy</h2>
+<ul>
+<li>KinoZen is not directed at children. It has an optional parental PIN, which is stored only on your phone or tablet.</li>
+</ul>
+<h2>8. Keeping and Deleting Data</h2>
+<ul>
+<li>The developer holds no data about you, so there is nothing to request or delete there. What is on your phone or tablet stays until you delete it as described under On-Device Storage.</li>
+<li>The other services named here keep what they receive under their own privacy policies. Ask your playlist provider about the data of your account there.</li>
+</ul>
+<h2>9. Contact &amp; Changes to This Policy</h2>
+<p>For privacy questions or requests, email <strong><a href="mailto:adamaims91@gmail.com">adamaims91@gmail.com</a></strong>. Updates to this Privacy Policy will be published alongside the app listing and inside <strong>Settings › About › Privacy policy</strong>.</p>
+</body>
+</html>
